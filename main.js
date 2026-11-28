@@ -1,15 +1,18 @@
-let count = 100;
+document.addEventListener("DOMContentLoaded", () => {
+    let count = 100;
 
-const button = document.getElementById("mybutton");
+    const button = document.getElementById("mybutton");
 
-button.addEventListener("click", function () {
+    if (button) {
+        button.addEventListener("click", function () {
+            count++;
 
-    count++;
-
-    document.getElementById("count1").textContent = count;
-    document.getElementById("count2").textContent = count;
-    document.getElementById("count3").textContent = count;
-    document.getElementById("count4").textContent = count;
-    document.getElementById("count5").textContent = count;
-
+            for (let i = 1; i <= 5; i++) {
+                const counterEl = document.getElementById("count" + i);
+                if (counterEl) {
+                    counterEl.textContent = count;
+                }
+            }
+        });
+    }
 });

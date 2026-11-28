@@ -1,7 +1,10 @@
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
 const express = require('express');
 const cors = require('cors');
+
 const app = express();
-const port = 3000;
+const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
@@ -24,14 +27,18 @@ app.get('/student', (req, res) => {
 });
 
 app.post('/student', (req, res) => {
+    const { name } = req.body;
+    if (!name) {
+        return res.status(400).json({ error: 'Name is required' });
+    }
     const newStudent = {
-        id: req.body.id,
-        name: req.body.name
+        id: req.body.id || (students.length > 0 ? Math.max(...students.map(s => s.id)) + 1 : 1),
+        name: name
     };
     students.push(newStudent);
-    res.json({ message: 'Student added!', student: newStudent });
+    res.status(201).json({ message: 'Student added!', student: newStudent });
 });
 
-app.listen(port, () => {
-    console.log(`Server running on port ${port}`);
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
 });

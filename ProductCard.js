@@ -1,13 +1,11 @@
-function ProductCart({ name }) {
+function ProductCard({ name }) {
     return (
-        <>
-            <div className="product-cart"></div>
-            <div className="hi"> This is from product card component</div>
-
+        <div className="product-card">
+            <div className="hi">This is from product card component</div>
             <h1>{name}</h1>
-        </>
-
-
-    )
+        </div>
+    );
 }
-export default ProductCart  
+
+export const ProductCart = ProductCard;
+export default ProductCard;
