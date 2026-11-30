@@ -56,7 +56,9 @@
                 list.innerHTML = "";
                 students.forEach(student => {
                     const li = document.createElement("li");
-                    li.textContent = `${student.id}: ${student.name}`;
+                    const displayName = student.name || student.fullname || "Unnamed";
+                    const dept = student.department ? ` (${student.department})` : "";
+                    li.textContent = `${student.id}: ${displayName}${dept}`;
                     list.appendChild(li);
                 });
             } catch (err) {

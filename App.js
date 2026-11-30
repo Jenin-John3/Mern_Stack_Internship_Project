@@ -22,7 +22,7 @@ function App() {
                 {students.length > 0 ? (
                     <ul>
                         {students.map(std => (
-                            <li key={std.id}>{std.name} (ID: {std.id})</li>
+                            <li key={std.id}>{std.name || std.fullname} (ID: {std.id}){std.department ? ` - ${std.department}` : ''}</li>
                         ))}
                     </ul>
                 ) : (
