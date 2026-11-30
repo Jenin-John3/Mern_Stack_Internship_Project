@@ -14,7 +14,7 @@ app.use(express.json());
 app.use(cors());
 
 let students = [
-    { id: 1, fullname: "ARUN", name: "ARUN", department: "CSE" },
+    { id: 1, fullname: "MONISH", name: "MONISH", department: "CSE" },
     { id: 2, fullname: "JOHN", name: "JENIN", department: "AIDS" },
     { id: 3, fullname: "MADHAN", name: "MADHAN", department: "AIML" }
 ];
