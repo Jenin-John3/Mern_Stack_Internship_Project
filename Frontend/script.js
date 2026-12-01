@@ -4,6 +4,7 @@ const userForm = document.getElementById("userForm");
 const nameInput = document.getElementById("name");
 const emailInput = document.getElementById("email");
 const ageInput = document.getElementById("age");
+const roleInput = document.getElementById("role");
 const submitBtn = document.getElementById("submitBtn");
 const userList = document.getElementById("userList");
 
@@ -32,12 +33,15 @@ async function loadUsers() {
             const ageCell = document.createElement("td");
             ageCell.textContent = user.age;
 
+            const roleCell = document.createElement("td");
+            roleCell.textContent = user.role || "-";
+
             const actionsCell = document.createElement("td");
 
             const editBtn = document.createElement("button");
             editBtn.className = "edit-btn";
             editBtn.textContent = "Edit";
-            editBtn.addEventListener("click", () => editUser(user._id, user.name, user.email, user.age));
+            editBtn.addEventListener("click", () => editUser(user._id, user.name, user.email, user.age, user.role));
 
             const deleteBtn = document.createElement("button");
             deleteBtn.className = "delete-btn";
@@ -45,7 +49,7 @@ async function loadUsers() {
             deleteBtn.addEventListener("click", () => deleteUser(user._id));
 
             actionsCell.append(editBtn, " ", deleteBtn);
-            row.append(nameCell, emailCell, ageCell, actionsCell);
+            row.append(nameCell, emailCell, ageCell, roleCell, actionsCell);
             userList.appendChild(row);
         }
     } catch (err) {
@@ -60,7 +64,8 @@ userForm.addEventListener("submit", async function (event) {
     const userData = {
         name: nameInput.value.trim(),
         email: emailInput.value.trim(),
-        age: Number(ageInput.value)
+        age: Number(ageInput.value),
+        role: roleInput.value
     };
 
     try {
@@ -92,11 +97,12 @@ userForm.addEventListener("submit", async function (event) {
     }
 });
 
-function editUser(id, name, email, age) {
+function editUser(id, name, email, age, role) {
     editingId = id;
     nameInput.value = name;
     emailInput.value = email;
     ageInput.value = age;
+    roleInput.value = role || "";
     submitBtn.textContent = "Update User";
 }
 

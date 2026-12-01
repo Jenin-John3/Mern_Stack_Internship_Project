@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const User = require("./model/usermodel");
+const checkrole = require("./middleware/checkrole");
 
 router.get("/users", async (req, res) => {
     try {
@@ -23,7 +24,7 @@ router.get("/users/:id", async (req, res) => {
     }
 });
 
-router.post("/users", async (req, res) => {
+router.post("/users", checkrole, async (req, res) => {
     try {
         const user = new User(req.body);
         const savedUser = await user.save();

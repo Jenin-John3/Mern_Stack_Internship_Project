@@ -13,6 +13,16 @@ const userSchema = new mongoose.Schema({
     age: {
         type: Number,
         required: true
+    },
+    role: {
+        type: String,
+        enum: {
+            values: ["student", "faculty"],
+            message: "Role must be either student or faculty"
+        },
+        required: true,
+        lowercase: true,
+        trim: true
     }
 });
 

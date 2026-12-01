@@ -25,3 +25,11 @@ mongoose.connect(process.env.MONGODB_URI)
         console.error("MongoDB connection error:", err.message);
         process.exit(1);
     });
+
+app.use(express.json());
+const middleware = (req, res, next) => {
+    console.log("URL METHOD", req.url);
+    console.log("URL : ", req.originalUrl);
+    next();
+}
+app.use(middleware);

@@ -25,11 +25,12 @@ form {
     flex-wrap: wrap;
 }
 
-input {
+input, select {
     flex: 1;
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 4px;
+    background-color: white;
 }
 
 button {
