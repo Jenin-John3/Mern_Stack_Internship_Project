@@ -1,20 +1,27 @@
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, ".env") });
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const routes = require("./routes");
 
 const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
-
-mongoose.connect("mongodb://127.0.0.1:27017/userDB")
-    .then(() => console.log("Connected to MongoDB"))
-    .catch((err) => console.log("MongoDB error:", err));
+app.use(express.static(path.join(__dirname, "../Frontend")));
 
 app.use("/", routes);
 
-app.listen(PORT, () => {
-    console.log("Server running on port " + PORT);
-});
+mongoose.connect(process.env.MONGODB_URI)
+    .then(() => {
+        console.log("Connected to MongoDB");
+        app.listen(PORT, () => {
+            console.log(`Server running on http://localhost:${PORT}`);
+        });
+    })
+    .catch((err) => {
+        console.error("MongoDB connection error:", err.message);
+        process.exit(1);
+    });

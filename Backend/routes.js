@@ -38,7 +38,7 @@ router.put("/users/:id", async (req, res) => {
         const updatedUser = await User.findByIdAndUpdate(
             req.params.id,
             req.body,
-            { new: true }
+            { new: true, runValidators: true }
         );
         if (!updatedUser) {
             return res.status(404).json({ message: "User not found" });
