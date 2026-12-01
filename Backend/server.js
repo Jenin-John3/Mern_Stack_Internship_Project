@@ -12,6 +12,13 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "../Frontend")));
 
+const middleware = (req, res, next) => {
+    console.log("URL METHOD", req.url);
+    console.log("URL : ", req.originalUrl);
+    next();
+};
+app.use(middleware);
+
 app.use("/", routes);
 
 mongoose.connect(process.env.MONGODB_URI)
@@ -25,11 +32,3 @@ mongoose.connect(process.env.MONGODB_URI)
         console.error("MongoDB connection error:", err.message);
         process.exit(1);
     });
-
-app.use(express.json());
-const middleware = (req, res, next) => {
-    console.log("URL METHOD", req.url);
-    console.log("URL : ", req.originalUrl);
-    next();
-}
-app.use(middleware);
