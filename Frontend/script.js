@@ -5,6 +5,7 @@ const nameInput = document.getElementById("name");
 const emailInput = document.getElementById("email");
 const ageInput = document.getElementById("age");
 const roleInput = document.getElementById("role");
+const imageInput = document.getElementById("image");
 const submitBtn = document.getElementById("submitBtn");
 const userList = document.getElementById("userList");
 
@@ -24,6 +25,17 @@ async function loadUsers() {
             const user = users[i];
             const row = document.createElement("tr");
 
+            const imageCell = document.createElement("td");
+            if (user.imageUrl) {
+                const img = document.createElement("img");
+                img.src = user.imageUrl;
+                img.alt = user.name;
+                img.className = "user-avatar";
+                imageCell.appendChild(img);
+            } else {
+                imageCell.textContent = "-";
+            }
+
             const nameCell = document.createElement("td");
             nameCell.textContent = user.name;
 
@@ -35,6 +47,18 @@ async function loadUsers() {
 
             const roleCell = document.createElement("td");
             roleCell.textContent = user.role || "-";
+
+            const urlCell = document.createElement("td");
+            if (user.imageUrl) {
+                const link = document.createElement("a");
+                link.href = user.imageUrl;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.textContent = "View Image";
+                urlCell.appendChild(link);
+            } else {
+                urlCell.textContent = "-";
+            }
 
             const actionsCell = document.createElement("td");
 
@@ -49,7 +73,7 @@ async function loadUsers() {
             deleteBtn.addEventListener("click", () => deleteUser(user._id));
 
             actionsCell.append(editBtn, " ", deleteBtn);
-            row.append(nameCell, emailCell, ageCell, roleCell, actionsCell);
+            row.append(imageCell, nameCell, emailCell, ageCell, roleCell, urlCell, actionsCell);
             userList.appendChild(row);
         }
     } catch (err) {
@@ -61,12 +85,15 @@ async function loadUsers() {
 userForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
-    const userData = {
-        name: nameInput.value.trim(),
-        email: emailInput.value.trim(),
-        age: Number(ageInput.value),
-        role: roleInput.value
-    };
+    const formData = new FormData();
+    formData.append("name", nameInput.value.trim());
+    formData.append("email", emailInput.value.trim());
+    formData.append("age", ageInput.value);
+    formData.append("role", roleInput.value);
+
+    if (imageInput.files[0]) {
+        formData.append("image", imageInput.files[0]);
+    }
 
     try {
         const url = editingId === null ? API_URL : `${API_URL}/${editingId}`;
@@ -74,8 +101,7 @@ userForm.addEventListener("submit", async function (event) {
 
         const response = await fetch(url, {
             method,
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(userData)
+            body: formData
         });
 
         const data = await response.json();

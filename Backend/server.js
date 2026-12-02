@@ -3,7 +3,7 @@ require("dotenv").config({ path: path.join(__dirname, ".env") });
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
-const routes = require("./routes");
+const userRouter = require("./userrouter");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -19,7 +19,12 @@ const middleware = (req, res, next) => {
 };
 app.use(middleware);
 
-app.use("/", routes);
+app.use("/", userRouter);
+
+app.use((err, req, res, next) => {
+    const status = err.status || 400;
+    res.status(status).json({ message: err.message || "Server error" });
+});
 
 mongoose.connect(process.env.MONGODB_URI)
     .then(() => {
