@@ -12,6 +12,7 @@ function App() {
 
     const [savedName, setSavedName] = useState("");
     const [savedAge, setSavedAge] = useState("");
+    const [cookieResult, setCookieResult] = useState("");
 
 
     useEffect(() => {
@@ -34,6 +35,27 @@ function App() {
 
         setSavedName(localStorage.getItem("name"));
         setSavedAge(localStorage.getItem("age"));
+    }
+
+    function writeCookie() {
+        fetch('http://localhost:5000/set-cookie', { credentials: 'include' })
+            .then(res => res.json())
+            .then(data => setCookieResult(data.message))
+            .catch(err => setCookieResult('Connection error: ' + err.message));
+    }
+
+    function readCookie() {
+        fetch('http://localhost:5000/read-cookie', { credentials: 'include' })
+            .then(res => res.json())
+            .then(data => setCookieResult(data.cookie || data.message))
+            .catch(err => setCookieResult('Connection error: ' + err.message));
+    }
+
+    function deleteCookie() {
+        fetch('http://localhost:5000/delete-cookie', { credentials: 'include' })
+            .then(res => res.json())
+            .then(data => setCookieResult(data.message))
+            .catch(err => setCookieResult('Connection error: ' + err.message));
     }
 
     useEffect(() => {
@@ -74,6 +96,14 @@ function App() {
             </div>
 
             <ProductCard name="Madhan" />
+
+            <div>
+                <h2>Cookie Demo</h2>
+                <button onClick={writeCookie}>Write Cookie</button>
+                <button onClick={readCookie}>Read Cookie</button>
+                <button onClick={deleteCookie}>Delete Cookie</button>
+                <p>Cookie Output: {cookieResult}</p>
+            </div>
 
             <div className="backend-section">
                 <h2>Connected Backend Students:</h2>
