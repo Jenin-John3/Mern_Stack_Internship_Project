@@ -16,7 +16,7 @@ function getFriendlyError(error) {
         }
     } catch (e) {}
 
-    if (status === 400 && message.includes("API key")) {
+    if ((status === 400 || status === 401) && message.includes("API key")) {
         return { status: 401, message: "Your Gemini API key is not valid. Create a new key and put it in Backend/.env" };
     }
 

@@ -48,6 +48,10 @@ mongoose.connect(process.env.MONGODB_URI)
         console.error("MongoDB connection error:", err.message);
     });
 
-app.listen(PORT, () => {
+app.listen(PORT, (error) => {
+    if (error) {
+        console.error(`Port ${PORT} is already in use. Close the other server and try again.`);
+        process.exit(1);
+    }
     console.log(`Server running on http://localhost:${PORT}`);
 });

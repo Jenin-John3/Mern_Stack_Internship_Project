@@ -44,18 +44,33 @@
 
 ## How to Run
 
-1. Install [Node.js](https://nodejs.org) and [MongoDB](https://www.mongodb.com/try/download/community).
-2. Open a terminal in the `Backend` folder and install packages:
+1. Install [Node.js](https://nodejs.org) and [MongoDB Community Server](https://www.mongodb.com/try/download/community).
+2. Start MongoDB. Open PowerShell as Administrator and run:
+   ```
+   Set-Service MongoDB -StartupType Automatic
+   Start-Service MongoDB
+   ```
+3. Open a terminal in the `Backend` folder and install packages (only the first time):
    ```
    npm install
    ```
-3. Copy `Backend/.env.example` to `Backend/.env` and fill in your own values.
-4. Get a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) and put it in `GEMINI_API_KEY`.
-5. Start the server:
+4. Copy `Backend/.env.example` to `Backend/.env` and fill in your own values.
+5. Get a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) and put it in `GEMINI_API_KEY`.
+6. Start the server:
    ```
-   npm start
+   npm run dev
    ```
-6. Open [http://localhost:5000](http://localhost:5000) in your browser.
+7. Open [http://localhost:5000](http://localhost:5000) in your browser.
+
+`npm run dev` restarts the server by itself every time you save a file. Press `Ctrl + C` to stop it.
+
+## Connecting to MongoDB
+
+- The app connects using `MONGODB_URI` in `Backend/.env`.
+- Local MongoDB: `MONGODB_URI=mongodb://127.0.0.1:27017/user_api`
+- MongoDB Atlas (cloud): `MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/user_api`
+- When it works, the terminal shows `Connected to MongoDB`.
+- To see your data, open MongoDB Compass and connect to `mongodb://127.0.0.1:27017`.
 
 ## Keeping Keys Safe
 
