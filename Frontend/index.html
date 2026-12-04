@@ -3,40 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Management</title>
+    <title>Gemini AI Chat</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>User Management</h1>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h1>Gemini AI Chat</h1>
+            <button id="clearBtn" type="button">Clear Chat</button>
+        </div>
 
-        <form id="userForm">
-            <input type="text" id="name" placeholder="Enter Name" required>
-            <input type="email" id="email" placeholder="Enter Email" required>
-            <input type="number" id="age" placeholder="Enter Age" required>
-            <select id="role" required>
-                <option value="">Select Role</option>
-                <option value="student">Student</option>
-                <option value="faculty">Faculty</option>
-            </select>
-            <input type="file" id="image" accept="image/*">
-            <button type="submit" id="submitBtn">Add User</button>
+        <div id="chatBox" class="chat-box">
+            <div class="message ai-message">
+                Hello! Ask me anything.
+            </div>
+        </div>
+
+        <form id="chatForm" class="chat-form">
+            <input type="text" id="promptInput" placeholder="Type your message..." required autocomplete="off">
+            <button type="submit" id="sendBtn">Send</button>
         </form>
-
-        <table>
-            <thead>
-                <tr>
-                    <th>Image</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Age</th>
-                    <th>Role</th>
-                    <th>Image URL</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody id="userList"></tbody>
-        </table>
     </div>
 
     <script src="script.js"></script>

@@ -28,21 +28,4 @@ router.post("/generate", aiLimiter, async (req, res) => {
     }
 });
 
-async function main() {
-    try {
-        const response = await ai.models.generateContent({
-            model: "gemini-2.5-flash",
-            contents: "Explain what MERN stack is in 2 simple sentences."
-        });
-
-        console.log(response.text);
-    } catch (error) {
-        console.log("Error:", error.message);
-    }
-}
-
-if (require.main === module) {
-    main();
-}
-
 module.exports = router;
