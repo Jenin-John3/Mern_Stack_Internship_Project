@@ -6,9 +6,6 @@ const checkrole = require("./middleware/checkrole");
 const upload = require("./middleware/upload");
 const cloudinary = require("./cloudinary");
 
-/**
- * Streams an in-memory image buffer to Cloudinary and resolves with the upload result.
- */
 const uploadToCloudinary = (fileBuffer, folder = "users") => {
     return new Promise((resolve, reject) => {
         const uploadStream = cloudinary.uploader.upload_stream(

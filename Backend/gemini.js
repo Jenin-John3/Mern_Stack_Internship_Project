@@ -1,43 +1,62 @@
-const path = require("path");
-require("dotenv").config({ path: path.join(__dirname, ".env") });
 const express = require("express");
 const { GoogleGenAI } = require("@google/genai");
 const aiLimiter = require("./middleware/ai-limiter");
 
 const router = express.Router();
 
-router.post("/generate", aiLimiter, async (req, res) => {
+function getFriendlyError(error) {
+    let message = error.message || "Failed to generate response";
+    let status = error.status || 500;
+
     try {
-        require("dotenv").config({ path: path.join(__dirname, ".env"), override: true });
-        const prompt = req.body.prompt;
-
-        if (!prompt || typeof prompt !== "string" || !prompt.trim()) {
-            return res.status(400).json({ message: "Prompt is required" });
+        const parsed = JSON.parse(message);
+        if (parsed.error) {
+            message = parsed.error.message || message;
+            status = parsed.error.code || status;
         }
+    } catch (e) {}
 
-        if (!process.env.GEMINI_API_KEY) {
-            return res.status(500).json({ message: "GEMINI_API_KEY is missing in Backend/.env" });
-        }
+    if (status === 400 && message.includes("API key")) {
+        return { status: 401, message: "Your Gemini API key is not valid. Create a new key and put it in Backend/.env" };
+    }
 
-        const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY.trim() });
+    if (status === 403) {
+        return { status: 403, message: "Gemini rejected this API key: " + message };
+    }
+
+    if (status === 429) {
+        return { status: 429, message: "Gemini limit reached. Please wait a minute and try again." };
+    }
+
+    return { status: 500, message: message };
+}
+
+router.post("/generate", aiLimiter, async (req, res) => {
+    const prompt = req.body.prompt;
+
+    if (!prompt || typeof prompt !== "string" || !prompt.trim()) {
+        return res.status(400).json({ message: "Prompt is required" });
+    }
+
+    const apiKey = process.env.GEMINI_API_KEY;
+
+    if (!apiKey || !apiKey.trim()) {
+        return res.status(500).json({ message: "GEMINI_API_KEY is missing in Backend/.env" });
+    }
+
+    try {
+        const ai = new GoogleGenAI({ apiKey: apiKey.trim() });
 
         const response = await ai.models.generateContent({
-            model: "gemini-2.5-flash",
+            model: process.env.GEMINI_MODEL || "gemini-2.5-flash",
             contents: prompt.trim()
         });
 
-        res.json({
-            reply: response.text
-        });
+        res.json({ reply: response.text || "No reply received." });
     } catch (error) {
-        let errorMessage = error.message || "Failed to generate response";
-        try {
-            const parsed = JSON.parse(errorMessage);
-            if (parsed.error && parsed.error.message) {
-                errorMessage = parsed.error.message;
-            }
-        } catch (e) {}
-        res.status(500).json({ message: errorMessage });
+        const friendly = getFriendlyError(error);
+        console.error("Gemini error:", friendly.message);
+        res.status(friendly.status).json({ message: friendly.message });
     }
 });
 

@@ -25,7 +25,7 @@ function verifyToken(req, res, next) {
     }
 
     try {
-        const secret = process.env.JWT_SECRET || "mysecretkey123";
+        const secret = process.env.JWT_SECRET;
         const decoded = jwt.verify(token, secret);
         req.user = decoded;
         next();

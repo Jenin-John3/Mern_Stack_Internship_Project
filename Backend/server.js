@@ -1,5 +1,6 @@
 const path = require("path");
-require("dotenv").config({ path: path.join(__dirname, ".env") });
+require("dotenv").config({ path: path.join(__dirname, ".env"), quiet: true });
+
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
@@ -8,6 +9,15 @@ const cookieRouter = require("./cookie-domain");
 const authRoutes = require("./routes/authRoutes");
 const geminiRoutes = require("./gemini");
 
+const requiredKeys = ["MONGODB_URI", "JWT_SECRET", "GEMINI_API_KEY"];
+const missingKeys = requiredKeys.filter((key) => !process.env[key]);
+
+if (missingKeys.length > 0) {
+    console.error("Missing in Backend/.env:", missingKeys.join(", "));
+    console.error("Copy Backend/.env.example to Backend/.env and fill in your own values.");
+    process.exit(1);
+}
+
 const app = express();
 const PORT = process.env.PORT || 5000;
 
@@ -15,12 +25,10 @@ app.use(cors({ origin: true, credentials: true }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "../Frontend")));
 
-const middleware = (req, res, next) => {
-    console.log("URL METHOD", req.url);
-    console.log("URL : ", req.originalUrl);
+app.use((req, res, next) => {
+    console.log(req.method, req.originalUrl);
     next();
-};
-app.use(middleware);
+});
 
 app.use("/", userRouter);
 app.use("/", cookieRouter);
